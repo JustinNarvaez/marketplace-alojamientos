@@ -8,8 +8,11 @@ Plataforma web tipo marketplace para **Inversiones LR**: los anfitriones publica
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![PostgreSQL 18](https://img.shields.io/badge/PostgreSQL-18-336791?logo=postgresql&logoColor=white)
 ![CI](https://github.com/JustinNarvaez/marketplace-alojamientos/actions/workflows/ci.yml/badge.svg)
+[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=JustinNarvaez_marketplace-alojamientos&metric=alert_status)](https://sonarcloud.io/project/overview?id=JustinNarvaez_marketplace-alojamientos)
 
 > Proyecto de **Ingeniería de Software 1** · Universidad El Bosque · 2026-2. Inversiones LR es una empresa ficticia usada como caso de estudio.
+
+> **English summary:** full-stack lodging marketplace (Java 25, Spring Boot 4, PostgreSQL 18, React/TypeScript) built by a team of three for a university software engineering course. It has CI on GitHub Actions, a SonarCloud quality gate and 440 automated tests.
 
 ---
 
@@ -26,7 +29,7 @@ Puntos técnicos destacados:
 
 - **Cotización transparente** con desglose de noches, limpieza, tarifa de servicio y descuentos, calculada con `BigDecimal`. Los valores se congelan al reservar.
 - **Reservas idempotentes**: reintentar la misma solicitud no crea reservas duplicadas.
-- **Disponibilidad sin choques**: los periodos reservados se bloquean automáticamente en el calendario del anfitrión.
+- **Disponibilidad sin choques**: los periodos reservados se bloquean automáticamente en el calendario del anfitrión, y una restricción `EXCLUDE` de PostgreSQL impide a nivel de base de datos que dos reservas se crucen en el mismo alojamiento.
 - **Pagos simulados con Stripe** (modo pruebas), con registro de transacciones y reembolsos.
 - **Seguridad sin estado** con JWT, reglas por rol en Spring Security y contraseñas con BCrypt.
 - **Trazabilidad**: logs estructurados en JSON con un identificador por petición y auditoría de eventos de negocio.
@@ -90,7 +93,7 @@ Guía completa, problemas frecuentes y flujo de trabajo: [docs/desarrollo/entorn
 ./mvnw clean verify
 ```
 
-Ejecuta las pruebas unitarias y de integración del backend contra PostgreSQL. El mismo comando corre en **GitHub Actions** en cada pull request, seguido del análisis estático en **SonarQube Cloud**. Los planes de prueba por sprint están en Jira.
+Ejecuta las **440 pruebas** unitarias y de integración del backend contra PostgreSQL, con cobertura de JaCoCo. Una de ellas falla si `docs/api/openapi.yaml` queda desactualizado, y otras validan las respuestas reales contra ese contrato. El mismo comando corre en **GitHub Actions** en cada pull request, seguido del análisis estático en **SonarQube Cloud** con Quality Gate obligatorio. Los planes de prueba por sprint están en Jira.
 
 ## Cómo trabajamos
 
@@ -110,7 +113,11 @@ Ejecuta las pruebas unitarias y de integración del backend contra PostgreSQL. E
 
 ## Equipo
 
-Justin Narvaez · Dayana Serrano · Juan Diego Mateus
+- **Dayana Serrano**: Product Owner.
+- **Justin Narvaez**: Scrum Master y desarrollador. Configuró el repositorio, la infraestructura de CI y calidad, el modelo de datos con Flyway y el flujo de reservas.
+- **Juan Diego Mateus**: desarrollador.
+
+Parte del código se desarrolló con asistencia de IA (Claude Code), con revisión humana y pruebas automatizadas.
 
 ## Licencia
 
