@@ -2,6 +2,8 @@
 # Las pruebas ya corren en CI contra PostgreSQL; aqui no hay base de datos.
 FROM eclipse-temurin:25-jdk AS build
 WORKDIR /app
+# El Node que descarga Maven necesita libatomic y esta imagen no la trae.
+RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 && rm -rf /var/lib/apt/lists/*
 COPY . .
 RUN chmod +x mvnw && ./mvnw --batch-mode -DskipTests clean package
 
