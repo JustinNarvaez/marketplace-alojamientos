@@ -52,7 +52,7 @@ export default function LayoutBase() {
                         to="/"
                         sx={{ flexGrow: 1, color: 'inherit', textDecoration: 'none', fontWeight: 700 }}
                     >
-                        AIRBNB 2.0
+                        Posalia
                     </Typography>
                     <Button color="inherit" component={RouterLink} to="/">Explorar</Button>
                     {tieneRol('HUESPED') && (
